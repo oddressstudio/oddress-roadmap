@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>90일 수익화 로드맵 — oddress.studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f7f4ef;
+  --paper: #fefcf8;
+  --ink: #1a1814;
+  --ink2: #3d3a34;
+  --muted: #8a8680;
+  --line: #e2ddd6;
+  --red: #c94a2b;
+  --amber: #d4820a;
+  --green: #2e6e48;
+  --blue: #1d4e7a;
+  --red-bg: #fdf1ee;
+  --amber-bg: #fdf5e6;
+  --green-bg: #edf5f0;
+  --blue-bg: #eaf0f7;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 48px 64px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.site-header::before {
+  content: '90';
+  font-family: 'DM Serif Display', serif;
+  font-size: 280px;
+  color: rgba(255,255,255,0.04);
+  position: absolute;
+  right: -20px;
+  top: -40px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.header-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.header-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.1;
+  color: var(--bg);
+  margin-bottom: 12px;
+}
+
+.header-title em {
+  font-style: italic;
+  color: #d4a96a;
+}
+
+.header-sub {
+  font-size: 16px;
+  color: rgba(247,244,239,0.55);
+  margin-bottom: 40px;
+}
+
+.header-stats {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 28px;
+}
+
+.hstat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hstat-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  color: var(--bg);
+  line-height: 1;
+}
+
+.hstat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(247,244,239,0.4);
+  text-transform: uppercase;
+}
+
+/* ── PROGRESS BAR ── */
+.progress-bar-wrap {
+  background: var(--ink);
+  padding: 0 64px 32px;
+  border-bottom: 3px solid var(--red);
+}
+
+.progress-track {
+  background: rgba(255,255,255,0.08);
+  height: 4px;
+  border-radius: 2px;
+  position: relative;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, var(--red), #d4a96a);
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  transition: width 0.8s ease;
+}
+
+.progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: rgba(247,244,239,0.4);
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ── PHASE NAV ── */
+.phase-nav {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 64px;
+  display: flex;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.phase-tab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 18px 28px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  transition: all 0.2s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.phase-tab:hover { color: var(--ink); }
+.phase-tab.p1:hover, .phase-tab.p1.active { color: var(--red); border-bottom-color: var(--red); }
+.phase-tab.p2:hover, .phase-tab.p2.active { color: var(--amber); border-bottom-color: var(--amber); }
+.phase-tab.p3:hover, .phase-tab.p3.active { color: var(--green); border-bottom-color: var(--green); }
+
+/* ── PHASE SECTION ── */
+.phase {
+  padding: 72px 64px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.phase-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 32px;
+  margin-bottom: 56px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.phase-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 96px;
+  line-height: 0.85;
+  color: var(--line);
+  user-select: none;
+}
+
+.phase-meta { padding-top: 8px; }
+
+.phase-period {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.phase-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 40px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.phase-desc {
+  font-size: 16px;
+  color: var(--ink2);
+  line-height: 1.8;
+  max-width: 560px;
+}
+
+.phase-target {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 24px 28px;
+  min-width: 220px;
+  text-align: right;
+}
+
+.target-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.target-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.target-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Phase colors */
+.phase-1 .phase-period { color: var(--red); }
+.phase-1 .phase-num { color: #f0e8e4; }
+.phase-1 .target-val { color: var(--red); }
+
+.phase-2 .phase-period { color: var(--amber); }
+.phase-2 .phase-num { color: #f0ece0; }
+.phase-2 .target-val { color: var(--amber); }
+
+.phase-3 .phase-period { color: var(--green); }
+.phase-3 .phase-num { color: #e0ece5; }
+.phase-3 .target-val { color: var(--green); }
+
+/* ── WEEK GRID ── */
+.week-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.week-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.week-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  user-select: none;
+}
+
+.week-head:hover { background: #f9f7f2; }
+
+.week-head-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.week-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.phase-1 .week-badge { background: var(--red-bg); color: var(--red); }
+.phase-2 .week-badge { background: var(--amber-bg); color: var(--amber); }
+.phase-3 .week-badge { background: var(--green-bg); color: var(--green); }
+
+.week-title-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.week-dates {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.week-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mini-bar {
+  width: 80px;
+  height: 3px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.mini-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s;
+}
+.phase-1 .mini-fill { background: var(--red); }
+.phase-2 .mini-fill { background: var(--amber); }
+.phase-3 .mini-fill { background: var(--green); }
+
+.chevron {
+  font-size: 14px;
+  color: var(--muted);
+  transition: transform 0.25s;
+  margin-left: 16px;
+}
+.week-card.open .chevron { transform: rotate(180deg); }
+
+.week-body {
+  display: none;
+  padding: 28px;
+}
+.week-card.open .week-body { display: block; }
+
+/* ── TASK CLUSTERS ── */
+.cluster {
+  margin-bottom: 28px;
+}
+
+.cluster:last-child { margin-bottom: 0; }
+
+.cluster-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.task-item:hover { background: var(--bg); }
+
+.task-item.done { opacity: 0.45; }
+.task-item.done .task-text { text-decoration: line-through; }
+
+.task-cb {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.phase-1 .task-item.done .task-cb { background: var(--red); border-color: var(--red); }
+.phase-2 .task-item.done .task-cb { background: var(--amber); border-color: var(--amber); }
+.phase-3 .task-item.done .task-cb { background: var(--green); border-color: var(--green); }
+
+.task-cb::after {
+  content: '';
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: rotate(-45deg) translateY(-1px);
+  display: none;
+}
+
+.task-item.done .task-cb::after { display: block; }
+
+.task-text {
+  font-size: 15px;
+  color: var(--ink2);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.task-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.tag-action { background: #eef3fb; color: var(--blue); }
+.tag-money  { background: #edf5f0; color: var(--green); }
+.tag-build  { background: #fdf5e6; color: var(--amber); }
+.tag-key    { background: #fdf1ee; color: var(--red); }
+
+/* ── KPI BOX ── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 2px;
+  background: var(--line);
+  margin-top: 28px;
+}
+
+.kpi-box {
+  background: var(--paper);
+  padding: 20px 22px;
+}
+
+.kpi-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.kpi-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.phase-1 .kpi-val { color: var(--red); }
+.phase-2 .kpi-val { color: var(--amber); }
+.phase-3 .kpi-val { color: var(--green); }
+
+/* ── PHASE DIVIDER ── */
+.phase-divider {
+  height: 3px;
+  margin: 0;
+}
+.phase-divider.d1 { background: var(--red); }
+.phase-divider.d2 { background: var(--amber); }
+.phase-divider.d3 { background: var(--green); }
+
+/* ── FOOTER ── */
+.site-footer {
+  background: var(--ink);
+  color: rgba(247,244,239,0.4);
+  padding: 40px 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+
+.footer-brand { color: var(--bg); font-size: 18px; font-family: 'DM Serif Display', serif; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .site-header, .phase, .phase-nav, .progress-bar-wrap, .site-footer { padding-left: 24px; padding-right: 24px; }
+  .phase-header { grid-template-columns: 1fr; }
+  .phase-num { font-size: 64px; }
+  .phase-target { text-align: left; }
+  .header-stats { gap: 24px; }
+  .phase-nav { overflow-x: auto; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.phase { animation: fadeIn 0.5s ease both; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-eyebrow">oddress.studio · 수익화 실행 플랜</div>
+  <h1 class="header-title">월 200만원까지<br><em>90일</em></h1>
+  <p class="header-sub">2026년 4월 23일 시작 — 7월 22일 목표 달성</p>
+  <div class="header-stats">
+    <div class="hstat">
+      <span class="hstat-val">90</span>
+      <span class="hstat-label">총 실행일</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-val">13</span>
+      <span class="hstat-label">세부 주차</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-val">200+</span>
+      <span class="hstat-label">목표 월수익 (만원)</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-val" id="total-tasks">0</span>
+      <span class="hstat-label">전체 태스크</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-val" id="done-count">0</span>
+      <span class="hstat-label">완료</span>
+    </div>
+  </div>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-bar-wrap">
+  <div class="progress-track">
+    <div class="progress-fill" id="global-progress"></div>
+  </div>
+  <div class="progress-label">
+    <span>전체 진행률 <span id="pct-text">0%</span></span>
+    <span>4.23 → 7.22</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="phase-nav">
+  <a class="phase-tab p1 active" href="#phase1">① 4/23–5/20 · 기반</a>
+  <a class="phase-tab p2" href="#phase2">② 5/21–6/17 · 신뢰</a>
+  <a class="phase-tab p3" href="#phase3">③ 6/18–7/22 · 안정화</a>
+</nav>
+
+<!-- ══════════════════════════════
+     PHASE 1
+══════════════════════════════ -->
+<div class="phase-divider d1"></div>
+<section class="phase phase-1" id="phase1">
+
+  <div class="phase-header">
+    <div class="phase-num">01</div>
+    <div class="phase-meta">
+      <div class="phase-period">Phase 1 · 4월 23일 – 5월 20일</div>
+      <h2 class="phase-title">기반 세우기</h2>
+      <p class="phase-desc">존재를 알리고 첫 수주를 만드는 4주. 완벽함보다 속도가 우선이다. 포트폴리오 1개, 플랫폼 등록, 첫 리뷰가 이 단계의 전부다.</p>
+    </div>
+    <div class="phase-target">
+      <div class="target-label">수익 목표</div>
+      <div class="target-val">50만원+</div>
+      <div class="target-sub">첫 계약 2~3건</div>
+      <div style="margin-top:16px;"></div>
+      <div class="target-label">KPI</div>
+      <div style="font-size:14px;color:var(--ink2);margin-top:4px;line-height:1.8;">크몽 등록 완료<br>리뷰 1개 이상<br>포트폴리오 5케이스</div>
+    </div>
+  </div>
+
+  <div class="week-grid">
+
+    <!-- WEEK 1 -->
+    <div class="week-card open" data-week="w1">
+      <div class="week-head">
+        <div class="week-head-left">
+          <span class="week-badge">Week 1</span>
+          <span class="week-title-text">플랫폼 세팅 & 포트폴리오 초안</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="week-dates">4/23 – 4/29</span>
+          <div class="week-progress">
+            <div class="mini-bar"><div class="mini-fill" style="width:0%" id="bar-w1"></div></div>
+            <span id="txt-w1">0/0</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="cluster">
+          <div class="cluster-title">📋 플랫폼 계정 세팅</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w1-1"><span class="task-cb"></span><span class="task-text">크몽 계정 생성 + 프리랜서 전환 신청</span><span class="task-tag tag-action">즉시</span></li>
+            <li class="task-item" data-id="w1-2"><span class="task-cb"></span><span class="task-text">인스타그램 계정 개설 — 프로페셔널 계정 전환 (무료 수주 채널 1순위)</span><span class="task-tag tag-action">즉시</span></li>
+            <li class="task-item" data-id="w1-3"><span class="task-cb"></span><span class="task-text">미리캔버스 designhub.miricanvas.com 가입 + 업로드 권한 신청</span><span class="task-tag tag-action">즉시</span></li>
+            <li class="task-item" data-id="w1-4"><span class="task-cb"></span><span class="task-text">크몽 경쟁 서비스 20개 분석 — 제목/가격/소개문 패턴 메모</span><span class="task-tag tag-build">리서치</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">🗂 포트폴리오 초안 (Notion)</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w1-5"><span class="task-cb"></span><span class="task-text">Notion 포트폴리오 페이지 개설 — 커버/소개 섹션 작성</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w1-6"><span class="task-cb"></span><span class="task-text">타운즈 작업 목록 전체 정리 — 인하우스 결과물 스크린샷 수집</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w1-7"><span class="task-cb"></span><span class="task-text">CJ ENM 작업물 정리 — 사용 가능한 범위 확인 후 포함</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w1-8"><span class="task-cb"></span><span class="task-text">케이스 5개 선정 — 브랜딩 2 / SNS 1 / 랜딩 1 / UX 1</span><span class="task-tag tag-key">핵심</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">✍️ 소개 문구 작성</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w1-9"><span class="task-cb"></span><span class="task-text">크몽 프로필 한 줄 소개 작성: "CJ ENM 협업 · 문제 해결 디자이너"</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w1-10"><span class="task-cb"></span><span class="task-text">SNS 콘텐츠 디자인 서비스 소개문 초안 작성 (500자)</span><span class="task-tag tag-build">빌드</span></li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">등록 플랫폼</div><div class="kpi-val">3개</div></div>
+          <div class="kpi-box"><div class="kpi-label">포트폴리오 케이스</div><div class="kpi-val">5개</div></div>
+          <div class="kpi-box"><div class="kpi-label">완료 기준일</div><div class="kpi-val">4/29</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 2 -->
+    <div class="week-card" data-week="w2">
+      <div class="week-head">
+        <div class="week-head-left">
+          <span class="week-badge">Week 2</span>
+          <span class="week-title-text">서비스 등록 & 인스타그램 영업 시작</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="week-dates">4/30 – 5/6</span>
+          <div class="week-progress">
+            <div class="mini-bar"><div class="mini-fill" style="width:0%" id="bar-w2"></div></div>
+            <span id="txt-w2">0/0</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="cluster">
+          <div class="cluster-title">🛒 크몽 서비스 2개 등록</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w2-1"><span class="task-cb"></span><span class="task-text">서비스 ①: SNS 콘텐츠 디자인 패키지 — Basic 40만 / Standard 70만 / Premium 100만</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w2-2"><span class="task-cb"></span><span class="task-text">서비스 ②: 브랜드 아이덴티티 — Basic 60만 / Standard 100만 / Premium 150만</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w2-3"><span class="task-cb"></span><span class="task-text">각 서비스 대표 이미지 3장 제작 — 썸네일이 클릭률을 결정함</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w2-4"><span class="task-cb"></span><span class="task-text">서비스 태그 10개 설정 — 검색 최적화 (브랜딩디자인, SNS콘텐츠, 카드뉴스 등)</span><span class="task-tag tag-build">빌드</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">📱 인스타그램 DM 아웃바운드</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w2-5"><span class="task-cb"></span><span class="task-text">인스타 바이오 작성: "CJ ENM 협업 · 브랜딩 & SNS 디자인 · 문의 DM" + 포트폴리오 링크</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w2-6"><span class="task-cb"></span><span class="task-text">첫 포스팅 3개 업로드 — 작업 비포/애프터 위주, 계정에 신뢰감 형성</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w2-7"><span class="task-cb"></span><span class="task-text">소규모 자영업 계정 20개 타겟 — SNS 디자인 필요해 보이는 곳 DM 발송</span><span class="task-tag tag-action">즉시</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">🎯 지인 네트워크 공략</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w2-8"><span class="task-cb"></span><span class="task-text">지인 사업체 5곳 리스트업 — SNS 운영 중이거나 브랜딩 필요한 곳 타겟</span><span class="task-tag tag-action">즉시</span></li>
+            <li class="task-item" data-id="w2-9"><span class="task-cb"></span><span class="task-text">지인 2곳에 "첫 작업 30% 할인 + 리뷰 요청" 제안 발송</span><span class="task-tag tag-money">수익</span></li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">크몽 서비스</div><div class="kpi-val">2개</div></div>
+          <div class="kpi-box"><div class="kpi-label">인스타 DM</div><div class="kpi-val">20건+</div></div>
+          <div class="kpi-box"><div class="kpi-label">지인 제안</div><div class="kpi-val">2건</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 3 -->
+    <div class="week-card" data-week="w3">
+      <div class="week-head">
+        <div class="week-head-left">
+          <span class="week-badge">Week 3</span>
+          <span class="week-title-text">포트폴리오 완성 & 첫 계약 체결</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="week-dates">5/7 – 5/13</span>
+          <div class="week-progress">
+            <div class="mini-bar"><div class="mini-fill" style="width:0%" id="bar-w3"></div></div>
+            <span id="txt-w3">0/0</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="cluster">
+          <div class="cluster-title">📂 포트폴리오 케이스 완성</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w3-1"><span class="task-cb"></span><span class="task-text">케이스별 "문제 → 해결 → 결과" 텍스트 작성 — 각 300자 이상</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w3-2"><span class="task-cb"></span><span class="task-text">비포/애프터 이미지 편집 — Before 화면과 After 디자인 나란히 배치</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w3-3"><span class="task-cb"></span><span class="task-text">타운즈 작업 결과 수치 삽입 — 도달률/전환율/팔로워 증가 등 하나라도 포함</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w3-4"><span class="task-cb"></span><span class="task-text">포트폴리오 Notion 페이지 퍼블리시 — 링크 공유 설정 완료</span><span class="task-tag tag-action">즉시</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">🤝 첫 계약 체결 목표</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w3-5"><span class="task-cb"></span><span class="task-text">인스타 DM 아웃바운드 주 20건 유지 — 문의 오면 24h 내 포트폴리오 링크 첨부 답변</span><span class="task-tag tag-action">즉시</span></li>
+            <li class="task-item" data-id="w3-6"><span class="task-cb"></span><span class="task-text">첫 계약 성사 시 계약서 작성 — 범위/납기/수정 횟수 명시 (무료 양식 사용)</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w3-7"><span class="task-cb"></span><span class="task-text">착수금 50% 선금 받기 — 이 습관이 미수금 리스크를 없앰</span><span class="task-tag tag-money">수익</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">🖼 미리캔버스 첫 요소 업로드</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w3-8"><span class="task-cb"></span><span class="task-text">어버이날/스승의날 시즌 요소 5개 제작 — 리본·꽃·카네이션 일러스트</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w3-9"><span class="task-cb"></span><span class="task-text">디자인허브에 업로드 — 키워드 10개씩 설정 (어버이날, 카네이션, 5월 등)</span><span class="task-tag tag-action">즉시</span></li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">포트폴리오</div><div class="kpi-val">완성</div></div>
+          <div class="kpi-box"><div class="kpi-label">첫 계약</div><div class="kpi-val">1건+</div></div>
+          <div class="kpi-box"><div class="kpi-label">미리캔버스</div><div class="kpi-val">5개+</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 4 -->
+    <div class="week-card" data-week="w4">
+      <div class="week-head">
+        <div class="week-head-left">
+          <span class="week-badge">Week 4</span>
+          <span class="week-title-text">첫 납품 & 리뷰 수집</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="week-dates">5/14 – 5/20</span>
+          <div class="week-progress">
+            <div class="mini-bar"><div class="mini-fill" style="width:0%" id="bar-w4"></div></div>
+            <span id="txt-w4">0/0</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="cluster">
+          <div class="cluster-title">🚀 첫 납품 품질 관리</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w4-1"><span class="task-cb"></span><span class="task-text">납기일보다 1일 일찍 납품 — 첫인상이 재계약을 만든다</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w4-2"><span class="task-cb"></span><span class="task-text">납품 파일 정리: 원본(Figma/AI) + 내보내기(PNG/PDF) 함께 전달</span><span class="task-tag tag-action">즉시</span></li>
+            <li class="task-item" data-id="w4-3"><span class="task-cb"></span><span class="task-text">납품 메시지에 "사용 가이드 1장" 포함 — 폰트/컬러 정보 간단히 정리</span><span class="task-tag tag-build">빌드</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">⭐ 리뷰 요청 루틴</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w4-4"><span class="task-cb"></span><span class="task-text">납품 완료 후 48h 내 리뷰 정중 요청 메시지 발송</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w4-5"><span class="task-cb"></span><span class="task-text">리뷰 요청 문자 템플릿 만들어두기 — 매번 복붙해서 이름만 바꾸기</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w4-6"><span class="task-cb"></span><span class="task-text">리뷰 1개 이상 확보 — Phase 1 KPI 달성</span><span class="task-tag tag-money">수익</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">📊 Phase 1 회고</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w4-7"><span class="task-cb"></span><span class="task-text">인스타 DM 전환율 계산 — 발송 대비 답변률/계약률 체크, 문구 개선</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w4-8"><span class="task-cb"></span><span class="task-text">수익 집계: 수주 금액 / 실수령 금액 / 크몽 수수료 확인</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w4-9"><span class="task-cb"></span><span class="task-text">Phase 2 진입 전 서비스 소개문 개선 — 첫 4주 학습 반영</span><span class="task-tag tag-action">즉시</span></li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">납품 완료</div><div class="kpi-val">1건+</div></div>
+          <div class="kpi-box"><div class="kpi-label">리뷰 확보</div><div class="kpi-val">1개+</div></div>
+          <div class="kpi-box"><div class="kpi-label">월 수익</div><div class="kpi-val">50만+</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     PHASE 2
+══════════════════════════════ -->
+<div class="phase-divider d2"></div>
+<section class="phase phase-2" id="phase2">
+
+  <div class="phase-header">
+    <div class="phase-num">02</div>
+    <div class="phase-meta">
+      <div class="phase-period">Phase 2 · 5월 21일 – 6월 17일</div>
+      <h2 class="phase-title">신뢰 자산 만들기</h2>
+      <p class="phase-desc">리뷰 3개가 크몽 노출 알고리즘을 바꾼다. 이 단계는 수익보다 리뷰와 포트폴리오 강화에 집중. 월 100만원 이상이 첫 검증이다.</p>
+    </div>
+    <div class="phase-target">
+      <div class="target-label">수익 목표</div>
+      <div class="target-val">100만원+</div>
+      <div class="target-sub">계약 3~4건</div>
+      <div style="margin-top:16px;"></div>
+      <div class="target-label">KPI</div>
+      <div style="font-size:14px;color:var(--ink2);margin-top:4px;line-height:1.8;">크몽 리뷰 3개<br>서비스 4개로 확장<br>미리캔버스 20개+</div>
+    </div>
+  </div>
+
+  <div class="week-grid">
+
+    <!-- WEEK 5 -->
+    <div class="week-card" data-week="w5">
+      <div class="week-head">
+        <div class="week-head-left">
+          <span class="week-badge">Week 5</span>
+          <span class="week-title-text">서비스 확장 & 리뷰 집중</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="week-dates">5/21 – 5/27</span>
+          <div class="week-progress">
+            <div class="mini-bar"><div class="mini-fill" style="width:0%" id="bar-w5"></div></div>
+            <span id="txt-w5">0/0</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="cluster">
+          <div class="cluster-title">🛒 서비스 2개 추가 등록</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w5-1"><span class="task-cb"></span><span class="task-text">서비스 ③: 랜딩페이지/상세페이지 — Basic 100만 / Standard 150만 / Premium 200만</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w5-2"><span class="task-cb"></span><span class="task-text">서비스 ④: UX/UI 앱·웹 시안 — Basic 80만 / Standard 130만</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w5-3"><span class="task-cb"></span><span class="task-text">각 서비스에 포트폴리오 샘플 이미지 추가 — 자체 제작 목업 사용</span><span class="task-tag tag-build">빌드</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">⭐ 리뷰 3개 달성 전략</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w5-4"><span class="task-cb"></span><span class="task-text">기존 지인 클라이언트에게 크몽 외부 리뷰 요청 — 카카오/문자로도 가능</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w5-5"><span class="task-cb"></span><span class="task-text">소규모 의뢰 1건 수락 — 단가 낮아도 리뷰 목적으로 진행 (30만원대)</span><span class="task-tag tag-action">즉시</span></li>
+            <li class="task-item" data-id="w5-6"><span class="task-cb"></span><span class="task-text">인스타 릴스 첫 편 업로드 — "비포/애프터 트랜지션" 또는 "작업 타임랩스"</span><span class="task-tag tag-key">핵심</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">🖼 미리캔버스 업로드 가속</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w5-7"><span class="task-cb"></span><span class="task-text">현충일(6/6) 시즌 요소 5개 제작 후 업로드 — 2주 전 업로드 필수</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w5-8"><span class="task-cb"></span><span class="task-text">SNS 피드 인스타그램 카드뉴스 템플릿 3종 업로드</span><span class="task-tag tag-money">수익</span></li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">크몽 서비스</div><div class="kpi-val">4개</div></div>
+          <div class="kpi-box"><div class="kpi-label">인스타 릴스</div><div class="kpi-val">1편</div></div>
+          <div class="kpi-box"><div class="kpi-label">미리캔버스</div><div class="kpi-val">13개+</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 6 -->
+    <div class="week-card" data-week="w6">
+      <div class="week-head">
+        <div class="week-head-left">
+          <span class="week-badge">Week 6</span>
+          <span class="week-title-text">패키지 구조화 & SNS 시작</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="week-dates">5/28 – 6/3</span>
+          <div class="week-progress">
+            <div class="mini-bar"><div class="mini-fill" style="width:0%" id="bar-w6"></div></div>
+            <span id="txt-w6">0/0</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="cluster">
+          <div class="cluster-title">💰 월정액 패키지 런칭</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w6-1"><span class="task-cb"></span><span class="task-text">SNS 콘텐츠 월정기 패키지 설계 — 월 4회 납품 기준 50만원 (건당 대비 20% 할인)</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w6-2"><span class="task-cb"></span><span class="task-text">기존 클라이언트 1명에게 월정기 전환 제안 — "다음 달도 함께하면 할인"</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w6-3"><span class="task-cb"></span><span class="task-text">월정기 계약서 별도 양식 제작 — 해지 조건/납기 주기 명시</span><span class="task-tag tag-build">빌드</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">📱 인스타그램 콘텐츠 강화</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w6-4"><span class="task-cb"></span><span class="task-text">주 3회 포스팅 루틴 고정 — 화/목/토 저녁 7~9시 예약 발행</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w6-5"><span class="task-cb"></span><span class="task-text">카드뉴스 2편 제작 — "브랜딩에서 가장 중요한 것" / "SNS 디자인 잘하는 법"</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w6-6"><span class="task-cb"></span><span class="task-text">릴스 1편 추가 — "로고 만들기 30초 타임랩스" 또는 "디자인 전/후 비교"</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w6-7"><span class="task-cb"></span><span class="task-text">DM 문의 응대 루틴 설정 — 24h 내 답변, 포트폴리오 링크 + 간단한 자기소개 첨부</span><span class="task-tag tag-action">즉시</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">🖼 미리캔버스 계속</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w6-8"><span class="task-cb"></span><span class="task-text">유튜브 썸네일 템플릿 3종 제작 업로드</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w6-9"><span class="task-cb"></span><span class="task-text">소규모 카페 메뉴판 템플릿 2종 업로드</span><span class="task-tag tag-money">수익</span></li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">월정기 제안</div><div class="kpi-val">1건</div></div>
+          <div class="kpi-box"><div class="kpi-label">인스타 개설</div><div class="kpi-val">완료</div></div>
+          <div class="kpi-box"><div class="kpi-label">미리캔버스</div><div class="kpi-val">20개+</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 7 -->
+    <div class="week-card" data-week="w7">
+      <div class="week-head">
+        <div class="week-head-left">
+          <span class="week-badge">Week 7</span>
+          <span class="week-title-text">콘텐츠 마케팅 & 파이프라인 강화</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="week-dates">6/4 – 6/10</span>
+          <div class="week-progress">
+            <div class="mini-bar"><div class="mini-fill" style="width:0%" id="bar-w7"></div></div>
+            <span id="txt-w7">0/0</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="cluster">
+          <div class="cluster-title">📱 인스타 콘텐츠 운영</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w7-1"><span class="task-cb"></span><span class="task-text">릴스 1편 제작 — "로고 만들기 30초 타임랩스" 또는 "비포/애프터 트랜지션"</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w7-2"><span class="task-cb"></span><span class="task-text">카드뉴스 포스팅 2편 — "브랜딩에서 가장 중요한 것" / "SNS 디자인 잘하는 법"</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w7-3"><span class="task-cb"></span><span class="task-text">DM 문의 응대 루틴 설정 — 24h 내 답변, 포트폴리오 링크 첨부</span><span class="task-tag tag-action">즉시</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">🔗 링크드인 프로필 완성</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w7-4"><span class="task-cb"></span><span class="task-text">링크드인 헤드라인 수정: "Freelance Designer · CJ ENM · Branding & UX"</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w7-5"><span class="task-cb"></span><span class="task-text">타운즈/CJ ENM 경력 상세 입력 + 포트폴리오 링크 추가</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w7-6"><span class="task-cb"></span><span class="task-text">스타트업 창업자/마케터 연결 요청 20건 — B2B 파이프라인 시작</span><span class="task-tag tag-action">즉시</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">💼 수주 파이프라인</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w7-7"><span class="task-cb"></span><span class="task-text">크몽 리뷰 3개 달성 확인 — 미달 시 지인 경로 추가 확보</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w7-8"><span class="task-cb"></span><span class="task-text">진행 중 계약 현황 스프레드시트 관리 시작 — 클라이언트/금액/상태/납기</span><span class="task-tag tag-build">빌드</span></li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">릴스</div><div class="kpi-val">1편</div></div>
+          <div class="kpi-box"><div class="kpi-label">링크드인 연결</div><div class="kpi-val">20건</div></div>
+          <div class="kpi-box"><div class="kpi-label">크몽 리뷰</div><div class="kpi-val">3개 목표</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 8 -->
+    <div class="week-card" data-week="w8">
+      <div class="week-head">
+        <div class="week-head-left">
+          <span class="week-badge">Week 8</span>
+          <span class="week-title-text">Phase 2 마무리 & 수익 100만 검증</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="week-dates">6/11 – 6/17</span>
+          <div class="week-progress">
+            <div class="mini-bar"><div class="mini-fill" style="width:0%" id="bar-w8"></div></div>
+            <span id="txt-w8">0/0</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="cluster">
+          <div class="cluster-title">💰 수익 100만원 달성 점검</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w8-1"><span class="task-cb"></span><span class="task-text">5월 21일 ~ 이후 수익 집계 — 100만원 미달 시 인스타 DM 아웃바운드 20건 추가</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w8-2"><span class="task-cb"></span><span class="task-text">월정기 클라이언트 1명 확보 여부 확인 — 미확보 시 재제안 발송</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w8-3"><span class="task-cb"></span><span class="task-text">미리캔버스 수익 첫 정산 확인 — 누적 사용 횟수 체크</span><span class="task-tag tag-money">수익</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">🌙 하반기 시즌 요소 선제 제작</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w8-4"><span class="task-cb"></span><span class="task-text">복날(7/15 초복) 시즌 요소 5개 제작 업로드 — 삼계탕/여름 일러스트</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w8-5"><span class="task-cb"></span><span class="task-text">여름 세일 SNS 배너 템플릿 3종 업로드</span><span class="task-tag tag-money">수익</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">📋 Phase 2 회고 & Phase 3 준비</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w8-6"><span class="task-cb"></span><span class="task-text">8주 전체 수익/리뷰/유입 경로 회고 작성 — 크몽 인바운드 vs 인스타 DM 비교</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w8-7"><span class="task-cb"></span><span class="task-text">가장 수주 잘 된 서비스 1개 선정 → Phase 3에서 단가 인상 타겟</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w8-8"><span class="task-cb"></span><span class="task-text">Framer 포트폴리오 사이트 기획 시작 — 구조/섹션 스케치</span><span class="task-tag tag-build">빌드</span></li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">월 수익</div><div class="kpi-val">100만+</div></div>
+          <div class="kpi-box"><div class="kpi-label">크몽 리뷰</div><div class="kpi-val">3개+</div></div>
+          <div class="kpi-box"><div class="kpi-label">미리캔버스</div><div class="kpi-val">30개+</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     PHASE 3
+══════════════════════════════ -->
+<div class="phase-divider d3"></div>
+<section class="phase phase-3" id="phase3">
+
+  <div class="phase-header">
+    <div class="phase-num">03</div>
+    <div class="phase-meta">
+      <div class="phase-period">Phase 3 · 6월 18일 – 7월 22일</div>
+      <h2 class="phase-title">월 200만원 달성</h2>
+      <p class="phase-desc">리뷰와 신뢰가 쌓였으니 이제 단가를 올리고 정기 클라이언트를 고정한다. 신규 수주보다 재계약과 업셀이 효율이 훨씬 높다.</p>
+    </div>
+    <div class="phase-target">
+      <div class="target-label">수익 목표</div>
+      <div class="target-val">200만원+</div>
+      <div class="target-sub">정기 2~3명 + 신규</div>
+      <div style="margin-top:16px;"></div>
+      <div class="target-label">KPI</div>
+      <div style="font-size:14px;color:var(--ink2);margin-top:4px;line-height:1.8;">정기 클라 2명 이상<br>단가 30% 인상<br>Framer 사이트 오픈</div>
+    </div>
+  </div>
+
+  <div class="week-grid">
+
+    <!-- WEEK 9 -->
+    <div class="week-card" data-week="w9">
+      <div class="week-head">
+        <div class="week-head-left">
+          <span class="week-badge">Week 9</span>
+          <span class="week-title-text">단가 인상 & 정기 클라이언트 전환</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="week-dates">6/18 – 6/24</span>
+          <div class="week-progress">
+            <div class="mini-bar"><div class="mini-fill" style="width:0%" id="bar-w9"></div></div>
+            <span id="txt-w9">0/0</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="cluster">
+          <div class="cluster-title">💰 단가 30% 인상</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w9-1"><span class="task-cb"></span><span class="task-text">크몽 서비스 전체 가격 30% 인상 — 리뷰 3개 이후가 인상 타이밍</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w9-2"><span class="task-cb"></span><span class="task-text">숨고 견적 단가도 동일하게 인상 — 저단가 요청은 정중히 거절하는 습관</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w9-3"><span class="task-cb"></span><span class="task-text">Premium 티어 새로 설계 — 기존 최고가의 1.5배, 풀패키지 구성</span><span class="task-tag tag-build">빌드</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">🔄 재계약/업셀 캠페인</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w9-4"><span class="task-cb"></span><span class="task-text">기존 클라이언트 전체에게 "다음 작업 제안" 메시지 발송</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w9-5"><span class="task-cb"></span><span class="task-text">SNS 디자인 클라이언트에게 브랜딩 업그레이드 제안 — 크로스셀</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w9-6"><span class="task-cb"></span><span class="task-text">월정기 계약자 목표 2명 — 월 50만 × 2 = 100만원 안정 기반</span><span class="task-tag tag-key">핵심</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">🌐 Framer 사이트 제작 시작</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w9-7"><span class="task-cb"></span><span class="task-text">Framer 계정 생성 + 템플릿 3개 검토 후 베이스 선택</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w9-8"><span class="task-cb"></span><span class="task-text">포트폴리오 5케이스 Framer에 옮기기 시작</span><span class="task-tag tag-build">빌드</span></li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">단가 인상률</div><div class="kpi-val">+30%</div></div>
+          <div class="kpi-box"><div class="kpi-label">재계약 제안</div><div class="kpi-val">전체</div></div>
+          <div class="kpi-box"><div class="kpi-label">Framer</div><div class="kpi-val">착수</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 10 -->
+    <div class="week-card" data-week="w10">
+      <div class="week-head">
+        <div class="week-head-left">
+          <span class="week-badge">Week 10</span>
+          <span class="week-title-text">B2B 직접 영업 & 포트폴리오 사이트</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="week-dates">6/25 – 7/1</span>
+          <div class="week-progress">
+            <div class="mini-bar"><div class="mini-fill" style="width:0%" id="bar-w10"></div></div>
+            <span id="txt-w10">0/0</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="cluster">
+          <div class="cluster-title">📧 스타트업 직접 제안</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w10-1"><span class="task-cb"></span><span class="task-text">초기 스타트업 10곳 리서치 — 원티드/링크드인에서 최근 투자받은 곳 타겟</span><span class="task-tag tag-action">즉시</span></li>
+            <li class="task-item" data-id="w10-2"><span class="task-cb"></span><span class="task-text">콜드 이메일 작성 — 3줄: 내가 누구 / 뭘 도울 수 있나 / 포트폴리오 링크</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w10-3"><span class="task-cb"></span><span class="task-text">이메일 10건 발송 — 응답률 10~15% 기대, 1~2건 미팅 목표</span><span class="task-tag tag-action">즉시</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">🌐 Framer 사이트 완성</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w10-4"><span class="task-cb"></span><span class="task-text">메인/포트폴리오/서비스/연락 4개 페이지 완성</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w10-5"><span class="task-cb"></span><span class="task-text">oddress.studio 도메인 연결 (연 1~2만원)</span><span class="task-tag tag-action">즉시</span></li>
+            <li class="task-item" data-id="w10-6"><span class="task-cb"></span><span class="task-text">사이트 오픈 — 크몽/숨고/인스타 프로필에 링크 업데이트</span><span class="task-tag tag-key">핵심</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">🖼 미리캔버스 여름 시즌</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w10-7"><span class="task-cb"></span><span class="task-text">초복/중복 이벤트 요소 5개 업로드</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w10-8"><span class="task-cb"></span><span class="task-text">여름방학 학원 홍보 템플릿 3종 업로드</span><span class="task-tag tag-money">수익</span></li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">콜드 이메일</div><div class="kpi-val">10건</div></div>
+          <div class="kpi-box"><div class="kpi-label">Framer 오픈</div><div class="kpi-val">완료</div></div>
+          <div class="kpi-box"><div class="kpi-label">미리캔버스</div><div class="kpi-val">40개+</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 11 -->
+    <div class="week-card" data-week="w11">
+      <div class="week-head">
+        <div class="week-head-left">
+          <span class="week-badge">Week 11</span>
+          <span class="week-title-text">수익 파이프라인 다각화</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="week-dates">7/2 – 7/8</span>
+          <div class="week-progress">
+            <div class="mini-bar"><div class="mini-fill" style="width:0%" id="bar-w11"></div></div>
+            <span id="txt-w11">0/0</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="cluster">
+          <div class="cluster-title">📦 크몽 디지털 상품 등록</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w11-1"><span class="task-cb"></span><span class="task-text">브랜드 가이드라인 Notion 템플릿 제작 — 1만 9천원에 판매</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w11-2"><span class="task-cb"></span><span class="task-text">SNS 콘텐츠 기획서 PDF 템플릿 제작 — 9천원에 판매</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w11-3"><span class="task-cb"></span><span class="task-text">크몽 디지털 상품 카테고리에 등록 — 소개문/썸네일 공들이기</span><span class="task-tag tag-action">즉시</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">📱 인스타 릴스 강화</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w11-4"><span class="task-cb"></span><span class="task-text">릴스 2편 제작 — "디자인 견적 이렇게 받으세요" / "로고 만들 때 실수 3가지"</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w11-5"><span class="task-cb"></span><span class="task-text">팔로워 500명 달성 목표 — 해시태그/협업 계정 태그 전략</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w11-6"><span class="task-cb"></span><span class="task-text">인스타 DM 문의 전환 추적 — 이번 달 문의 몇 건이 계약으로 연결됐는지</span><span class="task-tag tag-build">빌드</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">💼 수주 현황 관리</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w11-7"><span class="task-cb"></span><span class="task-text">현재 파이프라인 점검 — 진행 중/대기 중/제안 발송 건 총정리</span><span class="task-tag tag-action">즉시</span></li>
+            <li class="task-item" data-id="w11-8"><span class="task-cb"></span><span class="task-text">7월 목표 수익 역산 — 200만원 위해 필요한 계약 건수/금액 계산</span><span class="task-tag tag-key">핵심</span></li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">디지털 상품</div><div class="kpi-val">2종</div></div>
+          <div class="kpi-box"><div class="kpi-label">릴스</div><div class="kpi-val">2편+</div></div>
+          <div class="kpi-box"><div class="kpi-label">인스타 팔로워</div><div class="kpi-val">500 목표</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 12 -->
+    <div class="week-card" data-week="w12">
+      <div class="week-head">
+        <div class="week-head-left">
+          <span class="week-badge">Week 12</span>
+          <span class="week-title-text">200만원 달성 스프린트</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="week-dates">7/9 – 7/15</span>
+          <div class="week-progress">
+            <div class="mini-bar"><div class="mini-fill" style="width:0%" id="bar-w12"></div></div>
+            <span id="txt-w12">0/0</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="cluster">
+          <div class="cluster-title">🎯 수익 총공세</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w12-1"><span class="task-cb"></span><span class="task-text">인스타 DM 아웃바운드 이번 주 20건 집중 발송 — 마지막 스프린트</span><span class="task-tag tag-action">즉시</span></li>
+            <li class="task-item" data-id="w12-2"><span class="task-cb"></span><span class="task-text">기존 클라이언트 전원 팔로업 — "이번 달 빈 슬롯 남아 있습니다" 메시지</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w12-3"><span class="task-cb"></span><span class="task-text">인스타 DM 문의 즉시 응대 — 응답 지연 = 계약 이탈</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w12-4"><span class="task-cb"></span><span class="task-text">링크드인 콜드 DM 10건 추가 발송</span><span class="task-tag tag-action">즉시</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">🌙 수익 구조 점검</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w12-5"><span class="task-cb"></span><span class="task-text">월정기 클라이언트 2명 수익: ___만원 확인</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w12-6"><span class="task-cb"></span><span class="task-text">신규 수주 수익: ___만원 확인</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w12-7"><span class="task-cb"></span><span class="task-text">미리캔버스 패시브 수익: ___만원 확인</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w12-8"><span class="task-cb"></span><span class="task-text">디지털 상품 수익: ___만원 확인</span><span class="task-tag tag-money">수익</span></li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">이번 주 목표</div><div class="kpi-val">80만+</div></div>
+          <div class="kpi-box"><div class="kpi-label">인스타 DM</div><div class="kpi-val">20건</div></div>
+          <div class="kpi-box"><div class="kpi-label">월 누적</div><div class="kpi-val">150만+</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 13 -->
+    <div class="week-card" data-week="w13">
+      <div class="week-head">
+        <div class="week-head-left">
+          <span class="week-badge">Week 13</span>
+          <span class="week-title-text">목표 달성 & 90일 회고</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="week-dates">7/16 – 7/22</span>
+          <div class="week-progress">
+            <div class="mini-bar"><div class="mini-fill" style="width:0%" id="bar-w13"></div></div>
+            <span id="txt-w13">0/0</span>
+          </div>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="cluster">
+          <div class="cluster-title">🏁 최종 수익 달성</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w13-1"><span class="task-cb"></span><span class="task-text">7월 수익 최종 집계 — 목표 200만원 확인</span><span class="task-tag tag-money">수익</span></li>
+            <li class="task-item" data-id="w13-2"><span class="task-cb"></span><span class="task-text">정기 클라이언트 2명 8월 계약 갱신 확정</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w13-3"><span class="task-cb"></span><span class="task-text">크몽 리뷰 최종 확인 — 목표 5개 이상</span><span class="task-tag tag-build">빌드</span></li>
+          </ul>
+        </div>
+        <div class="cluster">
+          <div class="cluster-title">📋 90일 회고</div>
+          <ul class="task-list">
+            <li class="task-item" data-id="w13-4"><span class="task-cb"></span><span class="task-text">채널별 수익 비중 분석 — 크몽/인스타DM/링크드인/미리캔버스/디지털상품</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w13-5"><span class="task-cb"></span><span class="task-text">가장 효율 좋은 서비스/클라이언트 유형 정리 — 다음 90일 전략 입력</span><span class="task-tag tag-key">핵심</span></li>
+            <li class="task-item" data-id="w13-6"><span class="task-cb"></span><span class="task-text">단가 추가 인상 계획 수립 — 300만원 목표 로드맵 초안 작성</span><span class="task-tag tag-build">빌드</span></li>
+            <li class="task-item" data-id="w13-7"><span class="task-cb"></span><span class="task-text">클래스101 강의 기획 착수 여부 결정</span><span class="task-tag tag-action">즉시</span></li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">🎯 최종 목표</div><div class="kpi-val">200만+</div></div>
+          <div class="kpi-box"><div class="kpi-label">정기 클라</div><div class="kpi-val">2명+</div></div>
+          <div class="kpi-box"><div class="kpi-label">크몽 리뷰</div><div class="kpi-val">5개+</div></div>
+          <div class="kpi-box"><div class="kpi-label">미리캔버스</div><div class="kpi-val">50개+</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-brand">oddress.studio</div>
+  <div>4/23 → 7/22 · 90일 플레이북 · 월 200만원</div>
+</footer>
+
+<script>
+// ── STATE ──
+const STORAGE_KEY = 'oddress_tasks';
+let state = {};
+
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) state = JSON.parse(saved);
+} catch(e) {}
+
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+// ── TASK DATA (week → task ids) ──
+const weekTasks = {
+  w1:  ['w1-1','w1-2','w1-3','w1-4','w1-5','w1-6','w1-7','w1-8','w1-9','w1-10'],
+  w2:  ['w2-1','w2-2','w2-3','w2-4','w2-5','w2-6','w2-7','w2-8','w2-9'],
+  w3:  ['w3-1','w3-2','w3-3','w3-4','w3-5','w3-6','w3-7','w3-8','w3-9'],
+  w4:  ['w4-1','w4-2','w4-3','w4-4','w4-5','w4-6','w4-7','w4-8','w4-9'],
+  w5:  ['w5-1','w5-2','w5-3','w5-4','w5-5','w5-6','w5-7','w5-8'],
+  w6:  ['w6-1','w6-2','w6-3','w6-4','w6-5','w6-6','w6-7','w6-8','w6-9'],
+  w7:  ['w7-1','w7-2','w7-3','w7-4','w7-5','w7-6','w7-7','w7-8'],
+  w8:  ['w8-1','w8-2','w8-3','w8-4','w8-5','w8-6','w8-7','w8-8'],
+  w9:  ['w9-1','w9-2','w9-3','w9-4','w9-5','w9-6','w9-7','w9-8'],
+  w10: ['w10-1','w10-2','w10-3','w10-4','w10-5','w10-6','w10-7','w10-8'],
+  w11: ['w11-1','w11-2','w11-3','w11-4','w11-5','w11-6','w11-7','w11-8'],
+  w12: ['w12-1','w12-2','w12-3','w12-4','w12-5','w12-6','w12-7','w12-8'],
+  w13: ['w13-1','w13-2','w13-3','w13-4','w13-5','w13-6','w13-7'],
+};
+
+// ── INIT TASKS ──
+function initTasks() {
+  document.querySelectorAll('.task-item').forEach(item => {
+    const id = item.dataset.id;
+    if (state[id]) item.classList.add('done');
+
+    item.addEventListener('click', () => {
+      state[id] = !state[id];
+      item.classList.toggle('done', state[id]);
+      save();
+      updateStats();
+    });
+  });
+}
+
+// ── UPDATE STATS ──
+function updateStats() {
+  let total = 0, done = 0;
+
+  Object.entries(weekTasks).forEach(([week, ids]) => {
+    const weekDone = ids.filter(id => state[id]).length;
+    const weekTotal = ids.length;
+    total += weekTotal;
+    done += weekDone;
+
+    const pct = weekTotal > 0 ? Math.round((weekDone / weekTotal) * 100) : 0;
+    const bar = document.getElementById('bar-' + week);
+    const txt = document.getElementById('txt-' + week);
+    if (bar) bar.style.width = pct + '%';
+    if (txt) txt.textContent = weekDone + '/' + weekTotal;
+  });
+
+  document.getElementById('total-tasks').textContent = total;
+  document.getElementById('done-count').textContent = done;
+
+  const globalPct = total > 0 ? Math.round((done / total) * 100) : 0;
+  document.getElementById('global-progress').style.width = globalPct + '%';
+  document.getElementById('pct-text').textContent = globalPct + '%';
+}
+
+// ── ACCORDION ──
+function initAccordions() {
+  document.querySelectorAll('.week-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const card = head.closest('.week-card');
+      card.classList.toggle('open');
+    });
+  });
+}
+
+// ── PHASE NAV ──
+function initNav() {
+  const tabs = document.querySelectorAll('.phase-tab');
+  const sections = document.querySelectorAll('.phase');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        tabs.forEach(t => t.classList.remove('active'));
+        const active = document.querySelector('.phase-tab[href="#' + id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => observer.observe(s));
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(tab.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
+// ── BOOT ──
+document.addEventListener('DOMContentLoaded', () => {
+  initTasks();
+  initAccordions();
+  initNav();
+  updateStats();
+});
+</script>
+</body>
+</html>
